@@ -1,0 +1,173 @@
+@model WebApplication2.Models.RegisterViewModel;
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Register";
+}
+
+<style>
+    body {
+        background: url("/assets/img/hero-bg.jpg") center center no-repeat;
+        background-size: cover;
+        color: #fff;
+        font-family: "Open Sans", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        position: relative;
+    }
+
+    body::before {
+        content: "";
+        background: rgba(0, 0, 0, 0.7);
+        position: absolute;
+        bottom: 0;
+        top: 0;
+        left: 0;
+        right: 0;
+    }
+
+    .register-container {
+        position: relative;
+        width: 100%;
+        max-width: 480px;
+        padding: 40px;
+        background: rgba(26, 24, 20, 0.85);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(205, 164, 94, 0.2);
+        border-radius: 15px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        text-align: center;
+        animation: fadeInUp 0.8s ease-out;
+    }
+
+    .logo-container {
+        margin-bottom: 25px;
+    }
+
+    .logo-container img {
+        height: 80px;
+        border-radius: 50%;
+        border: 2px solid #cda45e;
+        padding: 5px;
+        background: #0c0b09;
+    }
+
+    h2 {
+        font-family: "Playfair Display", serif;
+        color: #cda45e;
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 25px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+        text-align: left;
+    }
+
+    .form-group label {
+        color: #a49b89;
+        font-size: 13px;
+        margin-bottom: 6px;
+        display: block;
+    }
+
+    .form-control {
+        background: rgba(12, 11, 9, 0.8) !important;
+        border: 1px solid #625b4b !important;
+        color: #fff !important;
+        border-radius: 8px !important;
+        padding: 18px 20px !important; /* Increased padding further */
+        transition: 0.3s;
+        font-size: 16px !important;
+        width: 85% !important; /* Explicit full width */
+        display: block;
+    }
+
+    .form-control:focus {
+        border-color: #cda45e !important;
+        box-shadow: 0 0 0 0.2rem rgba(205, 164, 94, 0.25) !important;
+    }
+
+    .auth-btns {
+        margin-top: 25px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .btn-register {
+        background: #cda45e;
+        color: #fff;
+        border: 2px solid #cda45e;
+        border-radius: 50px;
+        padding: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: 0.3s;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .btn-register:hover {
+        background: transparent;
+        color: #cda45e;
+    }
+
+    .btn-login-link {
+        color: #a49b89;
+        text-decoration: none;
+        font-size: 13px;
+        transition: 0.3s;
+    }
+
+    .btn-login-link:hover {
+        color: #cda45e;
+    }
+
+    .btn-login-link span {
+        color: #cda45e;
+        font-weight: 600;
+    }
+
+    @@keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="register-container">
+    <div class="logo-container">
+        <img src="/assets/img/CRAVYlOGO.png" alt="CraveBite Logo">
+    </div>
+    <h2>Create Account</h2>
+    <form method="post" asp-action="Register">
+        <div class="form-group">
+            <label asp-for="Username"></label>
+            <input asp-for="Username" class="form-control" placeholder="Choose a username" required />
+        </div>
+        <div class="form-group">
+            <label asp-for="Password"></label>
+            <input asp-for="Password" type="password" class="form-control" placeholder="Create a password" required />
+        </div>
+        <div class="form-group">
+            <label asp-for="ConfirmPassword"></label>
+            <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="Confirm your password" required />
+        </div>
+        
+        <div class="auth-btns">
+            <button type="submit" class="btn-register">Register</button>
+            <a asp-action="Login" class="btn-login-link">Already have an account? <span>Login here</span></a>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,14 @@
+@model List<WebApplication2.Models.MenuItem>
+@{
+    ViewData["Title"] = "Our Menu";
+}
+
+<section id="menu" class="menu section-bg" style="padding-top: 120px;">
+    <div class="container" data-aos="fade-up">
+        <div class="section-title">
+            <h2>Menu</h2>
+            <p>Check Our Tasty Menu</p>
+        </div>
+        @await Html.PartialAsync("_MenuItem", Model)
+    </div>
+</section>

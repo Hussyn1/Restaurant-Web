@@ -1,0 +1,65 @@
+ <!-- ======= Book A Table Section ======= -->
+        <section id="book-a-table" class="book-a-table">
+            <div class="container" data-aos="fade-up">
+                <div class="section-title">
+                    <h2>Reservation</h2>
+                    <p>Book a Table</p>
+                </div>
+
+                <form id="reservationForm" method="post" class="php-email-form"
+                    action="http://localhost:5012/api/reservation/book">
+                    <div class="form-row">
+                        <div class="col-lg-4 col-md-6 form-group">
+                            <input type="text" name="name" class="form-control" id="name" placeholder="Your Name"
+                                required>
+                        </div>
+                        <div class="col-lg-4 col-md-6 form-group">
+                            <input type="email" class="form-control" name="email" id="email" placeholder="Your Email"
+                                required>
+                        </div>
+                        <div class="col-lg-4 col-md-6 form-group">
+                            <input type="number" class="form-control" name="phone" id="phone" placeholder="Your Phone"
+                                required>
+                        </div>
+                        <div class="col-lg-4 col-md-6 form-group">
+                            <input type="date" name="date" class="form-control" id="date" placeholder="Date" required>
+                        </div>
+                        <div class="col-lg-4 col-md-6 form-group">
+                            <input type="time" class="form-control" name="time" id="time" placeholder="Time" required>
+                        </div>
+                        <div class="col-lg-4 col-md-6 form-group">
+                            <input type="number" class="form-control" name="people" id="people"
+                                placeholder="# of people" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <textarea class="form-control" name="message" rows="5" placeholder="Message"></textarea>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" id="submitBtn">Book a Table</button>
+                    </div>
+                    <div id="resultMessage" style="display: none;">
+                        <h4 id="bookingMessage"></h4>
+                        <p id="tableDetails"></p>
+                    </div>
+                </form>
+
+            </div>
+
+
+        </section>
+
+        <!-- Modal for success/error -->
+        <!-- Popup Modal -->
+        <!-- Popup Modal -->
+        <div id="popupModal" class="modal">
+            <div class="modal-content" style="background-color: #0c0b09; color: #cda45e; border: 1px solid #cda45e;">
+                <span class="close-btn" style="color: #cda45e;">&times;</span>
+                <h3 id="popupMessage" style="color: #cda45e;"></h3>
+                <p id="popupTableDetails"></p>
+            </div>
+        </div>
+
+        <script src="js/script.js"></script>
+        <link href="css/style.css" rel="stylesheet">

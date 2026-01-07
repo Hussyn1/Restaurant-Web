@@ -1,0 +1,60 @@
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<section id="admin-dashboard" class="about" style="padding-top: 100px;">
+    <div class="container" data-aos="fade-up">
+        <div class="section-title">
+            <h2>Admin</h2>
+            <p>Dashboard Overview</p>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card text-white bg-dark border-gold">
+                    <div class="card-body">
+                        <h5 class="card-title text-gold">Total Orders</h5>
+                        <p class="card-text display-4">@ViewBag.OrderCount</p>
+                        <a asp-action="ManageOrders" class="btn btn-outline-gold">View Orders</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card text-white bg-dark border-gold">
+                    <div class="card-body">
+                        <h5 class="card-title text-gold">Pending Orders</h5>
+                        <p class="card-text display-4 text-warning">@ViewBag.PendingOrders</p>
+                        <a asp-action="ManageOrders" class="btn btn-outline-gold">Manage</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card text-white bg-dark border-gold">
+                    <div class="card-body">
+                        <h5 class="card-title text-gold">Menu Items</h5>
+                        <p class="card-text display-4">@ViewBag.MenuCount</p>
+                        <a asp-action="ManageMenu" class="btn btn-outline-gold">Manage Menu</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-12 text-center">
+                <a asp-action="AddMenu" class="btn btn-gold btn-lg">Upload New Menu Item</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .border-gold { border: 1px solid #cda45e !important; }
+    .text-gold { color: #cda45e !important; }
+    .btn-gold { background: #cda45e; color: #fff; border-radius: 50px; padding: 10px 30px; }
+    .btn-gold:hover { background: #d9ba85; color: #fff; }
+    .btn-outline-gold { border: 1px solid #cda45e; color: #cda45e; border-radius: 50px; }
+    .btn-outline-gold:hover { background: #cda45e; color: #fff; }
+</style>

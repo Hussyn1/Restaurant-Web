@@ -1,0 +1,29 @@
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Order Success";
+}
+
+<section id="order-success" class="about" style="padding-top: 150px; min-height: 70vh;">
+    <div class="container text-center" data-aos="zoom-in">
+        <div class="section-title">
+            <h2>Success</h2>
+            <p>Order Placed!</p>
+        </div>
+        <div class="bg-dark p-5 border-gold d-inline-block">
+            <i class="icofont-check-circled text-success" style="font-size: 5rem;"></i>
+            <h3 class="text-white mt-3">Thank you for your order!</h3>
+            <p class="text-white-50">Our chefs are starting to prepare your meal. You can track your order status by contacting us.</p>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-gold mt-4">Back to Home</a>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Clear cart on success
+    localStorage.removeItem('cart');
+</script>
+
+<style>
+    .border-gold { border: 1px solid #cda45e !important; }
+    .btn-gold { background: #cda45e; color: #fff; border-radius: 50px; padding: 10px 30px; border: none; }
+</style>

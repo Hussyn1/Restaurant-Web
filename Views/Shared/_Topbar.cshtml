@@ -1,0 +1,112 @@
+<div id="topbar" class="d-flex align-items-center fixed-top">
+    <div class="container d-flex">
+        <div class="contact-info mr-auto">
+            <i class="icofont-phone"></i> +92 3002203919
+            <span class="d-none d-lg-inline-block">
+                <i class="icofont-clock-time icofont-rotate-180"></i> Mon-Sat: 8:00 AM - 12:00 PM
+            </span>
+        </div>
+        <div class="languages">
+            <ul>
+                <li>En</li>
+                <!-- Logout button with custom styling -->
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <li class="logout-item">
+                        <form asp-controller="Home" asp-action="Logout" method="post" class="d-inline">
+                            <button type="submit" class="logout-btn">Logout</button>
+                        </form>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Add the CSS styles directly here -->
+<style>
+    #topbar {
+        height: 40px;
+        font-size: 14px;
+        background-color: #0c0b09; /* Set a dark solid background */
+        transition: all 0.5s;
+        z-index: 1050; /* Ensure it is above the header */
+        width: 100%;
+        pointer-events: auto; /* Ensure events are active */
+    }
+
+    #topbar.topbar-scrolled {
+        top: -40px;
+    }
+
+    #topbar .contact-info {
+        color: white;
+    }
+
+    #topbar .contact-info i {
+        color: #d9ba85;
+        padding-right: 4px;
+    }
+
+    #topbar .contact-info i+i {
+        margin-left: 15px;
+    }
+
+    #topbar .languages ul {
+        display: flex;
+        flex-wrap: wrap;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        color: #cda45e;
+    }
+
+    #topbar .languages ul a {
+        color: white;
+    }
+
+    #topbar .languages ul li+li {
+        padding-left: 10px;
+    }
+
+    #topbar .languages ul li+li::before {
+        display: inline-block;
+        padding-right: 10px;
+        color: rgba(255, 255, 255, 0.5);
+        content: "/";
+    }
+
+    /* Styling for the logout button */
+    .logout-item {
+        margin-left: 10px;
+        /* Space between the language option and logout */
+    }
+
+    .logout-btn {
+        background: none;
+        /* Remove default button background */
+        border: none;
+        /* Remove default button border */
+        color: #d9ba85;
+        /* Logout button text color */
+        font-size: 16px;
+        /* Adjust font size */
+        text-decoration: none;
+        /* Remove underline */
+        cursor: pointer;
+        /* Pointer cursor on hover */
+        padding: 5px 10px;
+        /* Add some padding */
+        transition: background-color 0.3s ease;
+        /* Smooth transition for hover effect */
+    }
+
+    .logout-btn:hover {
+        color: #fff;
+        /* Change text color on hover */
+        background-color: black;
+        /* Black background on hover */
+        border-radius: 4px;
+        /* Slightly rounded corners */
+    }
+</style>
